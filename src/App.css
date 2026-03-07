@@ -223,6 +223,148 @@
     radial-gradient(circle at bottom right, rgba(255, 168, 219, 0.14), transparent 25%);
 }
 
+.signal-shutdown {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 1.5rem;
+  background: #000000;
+}
+
+.signal-shutdown__screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000000;
+}
+
+.signal-shutdown__screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 7px,
+    rgba(255, 255, 255, 0.055) 7px,
+    rgba(255, 255, 255, 0.055) 8px
+  );
+  opacity: 0.26;
+  mix-blend-mode: screen;
+}
+
+.signal-shutdown__screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(90deg, rgba(109, 89, 255, 0) 0%, rgba(109, 89, 255, 0.22) 44%, rgba(255, 168, 219, 0.22) 56%, rgba(255, 168, 219, 0) 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.signal-shutdown__noise,
+.signal-shutdown__bars,
+.signal-shutdown__rgb,
+.signal-shutdown__status {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.signal-shutdown__noise {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.06) 0 1px,
+      transparent 1px 3px,
+      rgba(255, 255, 255, 0.03) 3px 4px,
+      transparent 4px 7px
+    ),
+    linear-gradient(90deg, rgba(255, 168, 219, 0.08) 0%, rgba(109, 89, 255, 0.12) 45%, rgba(255, 255, 255, 0.04) 100%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.signal-shutdown__bars {
+  inset: 18% 0 auto;
+  height: 34vh;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.78) 14%,
+      rgba(109, 89, 255, 0.88) 36%,
+      rgba(255, 168, 219, 0.88) 64%,
+      rgba(255, 255, 255, 0.68) 86%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0 8px,
+      rgba(0, 0, 0, 0.34) 8px 11px
+    );
+  opacity: 0;
+  filter: blur(10px);
+}
+
+.signal-shutdown__rgb {
+  inset: 30% -4vw auto;
+  height: 20vh;
+  background:
+    linear-gradient(90deg, rgba(255, 0, 85, 0.24) 0%, rgba(255, 0, 85, 0) 52%),
+    linear-gradient(90deg, rgba(0, 255, 255, 0) 48%, rgba(0, 255, 255, 0.2) 100%);
+  opacity: 0;
+  filter: blur(28px);
+}
+
+.signal-shutdown__status {
+  inset: auto 0 18vh;
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 1.9vw, 1.3rem);
+  letter-spacing: 0.38em;
+  color: #f2ecff;
+  text-indent: 0.38em;
+  opacity: 0;
+}
+
+.signal-shutdown__screen.is-closing::after {
+  animation: signal-collapse 1100ms cubic-bezier(0.2, 0.9, 0.24, 1) forwards;
+}
+
+.signal-shutdown__screen.is-closing .signal-shutdown__noise {
+  animation: signal-noise 1100ms steps(8, end) forwards;
+}
+
+.signal-shutdown__screen.is-closing .signal-shutdown__bars {
+  animation: signal-bars 1100ms cubic-bezier(0.18, 0.88, 0.28, 1) forwards;
+}
+
+.signal-shutdown__screen.is-closing .signal-shutdown__rgb {
+  animation: signal-rgb 1100ms cubic-bezier(0.2, 0.82, 0.26, 1) forwards;
+}
+
+.signal-shutdown__screen.is-closing .signal-shutdown__status {
+  animation: signal-status 1100ms steps(4, end) forwards;
+}
+
+.signal-shutdown__screen.is-closed::before,
+.signal-shutdown__screen.is-closed::after,
+.signal-shutdown__screen.is-closed .signal-shutdown__noise,
+.signal-shutdown__screen.is-closed .signal-shutdown__bars,
+.signal-shutdown__screen.is-closed .signal-shutdown__rgb,
+.signal-shutdown__screen.is-closed .signal-shutdown__status {
+  opacity: 0;
+}
+
 .marquee-track {
   display: flex;
   width: max-content;
@@ -321,6 +463,125 @@
   }
 }
 
+@keyframes signal-noise {
+  0% {
+    opacity: 0.08;
+    transform: translateY(0);
+  }
+
+  12% {
+    opacity: 0.42;
+    transform: translateY(-1.5%);
+  }
+
+  34% {
+    opacity: 0.56;
+    transform: translateY(1%);
+  }
+
+  58% {
+    opacity: 0.3;
+    transform: translateY(-0.5%);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes signal-bars {
+  0% {
+    opacity: 0;
+    transform: translateY(-16vh) scaleY(0.22);
+  }
+
+  20% {
+    opacity: 0.88;
+    transform: translateY(0) scaleY(1);
+  }
+
+  58% {
+    opacity: 0.72;
+    transform: translateY(5vh) scaleY(0.72);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(18vh) scaleY(0.06);
+  }
+}
+
+@keyframes signal-rgb {
+  0% {
+    opacity: 0;
+    transform: translateX(-6vw);
+  }
+
+  16% {
+    opacity: 0.52;
+    transform: translateX(4vw);
+  }
+
+  40% {
+    opacity: 0.34;
+    transform: translateX(-2vw);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes signal-status {
+  0%,
+  12% {
+    opacity: 0;
+  }
+
+  16%,
+  28% {
+    opacity: 1;
+  }
+
+  32%,
+  44% {
+    opacity: 0.18;
+  }
+
+  48%,
+  66% {
+    opacity: 0.92;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes signal-collapse {
+  0% {
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.4;
+  }
+
+  42% {
+    opacity: 0.6;
+  }
+
+  78% {
+    opacity: 0.18;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
@@ -329,5 +590,13 @@
   .pixel-button,
   .window-control {
     transition: none;
+  }
+
+  .signal-shutdown__screen.is-closing::after,
+  .signal-shutdown__screen.is-closing .signal-shutdown__noise,
+  .signal-shutdown__screen.is-closing .signal-shutdown__bars,
+  .signal-shutdown__screen.is-closing .signal-shutdown__rgb,
+  .signal-shutdown__screen.is-closing .signal-shutdown__status {
+    animation: none;
   }
 }
