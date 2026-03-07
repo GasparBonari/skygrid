@@ -4,7 +4,7 @@ import { plans } from '../data/siteContent'
 
 const MotionArticle = motion.article
 
-export default function PricingSection({ reduceMotion }) {
+export default function PricingSection({ reduceMotion, onNavigate }) {
   return (
     <section
       id="pricing"
@@ -17,11 +17,11 @@ export default function PricingSection({ reduceMotion }) {
           copy="A bold pricing row is part of the reference language. These cards keep the game motif, but the content stays clear and commercial."
         />
 
-        <div className="pixel-panel inline-flex border-4 border-black bg-white p-2">
-          <button className="border-2 border-black bg-[#111111] px-4 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-white">
+        <div className="pixel-panel inline-flex gap-2 border-4 border-black bg-white p-2">
+          <button className="pixel-button bg-[#111111] px-4 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-white">
             Monthly
           </button>
-          <button className="px-4 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em]">
+          <button className="pixel-button bg-white px-4 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em]">
             Annual
           </button>
         </div>
@@ -69,6 +69,10 @@ export default function PricingSection({ reduceMotion }) {
               className={`pixel-button mt-8 inline-flex px-4 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] ${
                 plan.featured ? 'bg-white text-[#111111]' : 'bg-[#111111] text-white'
               }`}
+              onClick={(event) => {
+                event.preventDefault()
+                onNavigate('#home')
+              }}
             >
               {plan.cta}
             </a>

@@ -1,8 +1,9 @@
 import { motion } from 'motion/react'
+import PixelLogo from '../components/PixelLogo'
 
 const MotionDiv = motion.div
 
-export default function HeroSection({ reduceMotion, heroY, heroRotate }) {
+export default function HeroSection({ reduceMotion, heroY, heroRotate, onNavigate }) {
   return (
     <section
       id="home"
@@ -50,13 +51,21 @@ export default function HeroSection({ reduceMotion, heroY, heroRotate }) {
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#stack"
-              className="pixel-button bg-[#6d59ff] px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-white"
+              className="pixel-button bg-[linear-gradient(180deg,#7f80ff_0%,#6d59ff_52%,#f5a9db_100%)] px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-white"
+              onClick={(event) => {
+                event.preventDefault()
+                onNavigate('#stack')
+              }}
             >
               Explore Build
             </a>
             <a
               href="#signal"
               className="pixel-button bg-white px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em]"
+              onClick={(event) => {
+                event.preventDefault()
+                onNavigate('#signal')
+              }}
             >
               Watch Scroll
             </a>
@@ -87,15 +96,15 @@ export default function HeroSection({ reduceMotion, heroY, heroRotate }) {
             <div className="absolute bottom-8 left-8 right-8 top-6 border-4 border-black bg-[#c0b3ff]" />
             <div className="absolute inset-x-10 bottom-12 top-0 border-4 border-black bg-[#111111] shadow-[12px_12px_0_#000000]">
               <div className="absolute inset-0 bg-[linear-gradient(135deg,#111111_8%,#6d59ff_38%,#111111_72%,#ffb9e2_100%)] opacity-95" />
-              <div className="absolute inset-y-0 right-[18%] w-[12%] bg-[rgba(255,255,255,0.2)]" />
-              <div className="absolute inset-y-0 right-[34%] w-[8%] bg-[rgba(255,255,255,0.12)]" />
-              <div className="absolute inset-y-0 right-[50%] w-[6%] bg-[rgba(255,255,255,0.08)]" />
-              <div className="absolute inset-0 grid place-items-center">
-                <span className="font-[var(--font-display)] text-[clamp(2.8rem,8vw,5rem)] uppercase tracking-[0.02em] text-white">
-                  AI
-                </span>
+            <div className="absolute inset-y-0 right-[18%] w-[12%] bg-[rgba(255,255,255,0.2)]" />
+            <div className="absolute inset-y-0 right-[34%] w-[8%] bg-[rgba(255,255,255,0.12)]" />
+            <div className="absolute inset-y-0 right-[50%] w-[6%] bg-[rgba(255,255,255,0.08)]" />
+            <div className="absolute inset-0 grid place-items-center">
+              <div className="border-4 border-black/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,rgba(109,89,255,0.18)_55%,rgba(255,185,226,0.32)_100%)] px-5 py-6 shadow-[8px_8px_0_rgba(0,0,0,0.28)]">
+                <PixelLogo variant="hero" ariaHidden />
               </div>
             </div>
+          </div>
 
             <div className="absolute left-0 top-8 border-4 border-black bg-white px-3 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em]">
               LVL 09
