@@ -248,10 +248,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden text-[#111111]">
-      <MotionDiv
-        className="fixed inset-x-0 top-0 z-50 h-2 origin-left bg-[linear-gradient(90deg,#111111_0%,#6d59ff_45%,#ffa8db_100%)]"
-        style={{ scaleX: progress }}
-      />
       <div className="retro-vignette pointer-events-none fixed inset-0" />
 
       <SiteHeader
