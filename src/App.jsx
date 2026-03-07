@@ -108,16 +108,6 @@ export default function App() {
     const nextUrl = new URL(window.location.href)
     nextUrl.hash = section === '#home' ? '' : section
     window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`)
-
-    window.requestAnimationFrame(() => {
-      const target = document.querySelector(section)
-
-      if (!target) {
-        return
-      }
-
-      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
-    })
   }
 
   const handleAddressSubmit = (event) => {
@@ -181,6 +171,43 @@ export default function App() {
     window.addEventListener('hashchange', syncFromHash)
     return () => window.removeEventListener('hashchange', syncFromHash)
   }, [])
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || routeState.mode !== 'site') {
+      return undefined
+    }
+
+    let frameId = 0
+    let attempts = 0
+    const maxAttempts = 45
+
+    const syncScrollPosition = () => {
+      if (routeState.section === '#home') {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+        return
+      }
+
+      const target = document.querySelector(routeState.section)
+
+      if (target) {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+        return
+      }
+
+      if (attempts >= maxAttempts) {
+        return
+      }
+
+      attempts += 1
+      frameId = window.requestAnimationFrame(syncScrollPosition)
+    }
+
+    frameId = window.requestAnimationFrame(syncScrollPosition)
+
+    return () => {
+      window.cancelAnimationFrame(frameId)
+    }
+  }, [reduceMotion, routeState.mode, routeState.section])
 
   const handleToggleMinimize = () => {
     setWindowState((current) => ({
