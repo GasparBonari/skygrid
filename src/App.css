@@ -1,0 +1,173 @@
+#root {
+  min-height: 100vh;
+}
+
+.pixel-window {
+  box-shadow: 10px 10px 0 #111111;
+}
+
+.pixel-panel {
+  box-shadow: 7px 7px 0 #111111;
+}
+
+.pixel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.pixel-button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.browser-dots span {
+  height: 0.9rem;
+  width: 0.9rem;
+  border: 2px solid #111111;
+  display: block;
+}
+
+.pixel-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    calc(100% - 18px) 6px,
+    calc(100% - 6px) 6px,
+    calc(100% - 6px) 18px,
+    100% 18px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 10px,
+    rgba(17, 17, 17, 0.08) 10px,
+    rgba(17, 17, 17, 0.08) 11px
+  );
+}
+
+.retro-vignette {
+  background:
+    radial-gradient(circle at top, rgba(109, 89, 255, 0.14), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(255, 168, 219, 0.14), transparent 25%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.pixel-skyline {
+  background:
+    linear-gradient(
+      90deg,
+      #111111 0 4%,
+      transparent 4% 6%,
+      #111111 6% 10%,
+      transparent 10% 12%,
+      #111111 12% 17%,
+      transparent 17% 20%,
+      #111111 20% 22%,
+      transparent 22% 26%,
+      #111111 26% 31%,
+      transparent 31% 35%,
+      #111111 35% 40%,
+      transparent 40% 44%,
+      #111111 44% 46%,
+      transparent 46% 51%,
+      #111111 51% 56%,
+      transparent 56% 60%,
+      #111111 60% 63%,
+      transparent 63% 67%,
+      #111111 67% 71%,
+      transparent 71% 76%,
+      #111111 76% 80%,
+      transparent 80% 85%,
+      #111111 85% 91%,
+      transparent 91% 94%,
+      #111111 94% 100%
+    );
+  clip-path: polygon(
+    0 100%,
+    0 55%,
+    4% 55%,
+    4% 28%,
+    8% 28%,
+    8% 42%,
+    12% 42%,
+    12% 16%,
+    17% 16%,
+    17% 52%,
+    22% 52%,
+    22% 34%,
+    26% 34%,
+    26% 10%,
+    31% 10%,
+    31% 48%,
+    36% 48%,
+    36% 26%,
+    40% 26%,
+    40% 58%,
+    46% 58%,
+    46% 22%,
+    51% 22%,
+    51% 37%,
+    56% 37%,
+    56% 12%,
+    61% 12%,
+    61% 62%,
+    67% 62%,
+    67% 40%,
+    71% 40%,
+    71% 18%,
+    76% 18%,
+    76% 50%,
+    80% 50%,
+    80% 30%,
+    85% 30%,
+    85% 12%,
+    90% 12%,
+    90% 42%,
+    94% 42%,
+    94% 22%,
+    100% 22%,
+    100% 100%
+  );
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .pixel-button {
+    transition: none;
+  }
+}

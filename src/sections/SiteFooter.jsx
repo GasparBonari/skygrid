@@ -1,0 +1,37 @@
+export default function SiteFooter() {
+  return (
+    <footer className="relative mt-8 overflow-hidden border-t-4 border-black bg-[#111111] text-white">
+      <div className="pixel-skyline h-16 w-full border-b-4 border-black" />
+      <div className="mx-auto grid w-[min(92vw,1180px)] gap-10 px-0 py-12 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <p className="font-[var(--font-display)] text-[11px] uppercase tracking-[0.22em] text-[#bfb4ff]">
+            End your creative block
+          </p>
+          <h2 className="mt-6 max-w-3xl text-[clamp(2.3rem,5vw,5rem)] font-black uppercase leading-[0.9] tracking-[-0.08em]">
+            Ship the retro future instead of another safe SaaS page
+          </h2>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-white/70">
+            This build is already structured for a custom product launch: strong hero, animated story flow,
+            proof section, pricing, FAQ, and a final call to action.
+          </p>
+        </div>
+
+        <div className="flex flex-col items-start justify-between gap-8">
+          <a
+            href="#home"
+            className="pixel-button bg-[#6d59ff] px-5 py-4 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-white"
+          >
+            Boot Homepage
+          </a>
+
+          <div className="grid grid-cols-2 gap-8 text-sm font-semibold uppercase text-white/70">
+            <a href="#stack">Stack</a>
+            <a href="#signal">Signal</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#home">Top</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
