@@ -241,13 +241,12 @@
 
 .build-flow-mobile-link {
   display: grid;
-  height: 3.5rem;
+  height: 2rem;
   align-content: center;
   justify-items: center;
 }
 
-.build-flow-mobile-link__shaft,
-.build-flow-mobile-link__arrow {
+.build-flow-mobile-link__shaft {
   display: block;
   background: #111111;
 }
@@ -255,26 +254,6 @@
 .build-flow-mobile-link__shaft {
   width: 4px;
   height: 2rem;
-}
-
-.build-flow-mobile-link__arrow {
-  width: 20px;
-  height: 12px;
-  clip-path: polygon(
-    0 0,
-    30% 0,
-    30% 34%,
-    40% 34%,
-    40% 67%,
-    50% 67%,
-    50% 100%,
-    60% 100%,
-    60% 67%,
-    70% 67%,
-    70% 34%,
-    100% 34%,
-    100% 0
-  );
 }
 
 .build-flow-board__connectors {
@@ -287,8 +266,7 @@
   z-index: 0;
 }
 
-.build-flow-board__path,
-.build-flow-board__arrow {
+.build-flow-board__path {
   fill: none;
   stroke: #111111;
   stroke-width: 4;
@@ -296,10 +274,6 @@
   stroke-linejoin: miter;
   shape-rendering: crispEdges;
   vector-effect: non-scaling-stroke;
-}
-
-.build-flow-board__arrowhead {
-  fill: #111111;
 }
 
 .signal-shutdown {

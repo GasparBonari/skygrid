@@ -71,16 +71,27 @@ export default function HeaderLogoArt({
         <clipPath id="logo-core-clip">
           <polygon points="116,116 392,116 392,278 376,278 376,298 358,298 358,316 340,316 340,334 322,334 322,352 304,352 304,370 286,370 286,388 238,388 238,394 116,394 116,182 134,182 134,166 150,166 150,150 168,150 168,134 184,134 184,116" />
         </clipPath>
-        <filter id="logo-shadow" x="-15%" y="-15%" width="140%" height="140%">
-          <feDropShadow dx="10" dy="12" stdDeviation="5" floodColor="#000000" floodOpacity="0.24" />
-        </filter>
         <filter id="logo-particle-glow" x="-160%" y="-160%" width="420%" height="420%">
           <feDropShadow dx="0" dy="0" stdDeviation="2" floodColor="#ff63e6" floodOpacity="0.65" />
           <feDropShadow dx="0" dy="0" stdDeviation="5" floodColor="#fff09f" floodOpacity="0.22" />
         </filter>
       </defs>
 
-      <g filter="url(#logo-shadow)">
+      <g>
+        <g transform="translate(10 12)" opacity="0.24" aria-hidden="true">
+          <polygon
+            points="86,86 432,86 432,292 416,292 416,312 398,312 398,332 380,332 380,350 362,350 362,368 344,368 344,386 326,386 326,404 274,404 274,424 86,424 86,264 102,264 102,244 118,244 118,168 136,168 136,152 152,152 152,136 170,136 170,120 186,120 186,104 202,104 202,86"
+            fill="#111111"
+            shapeRendering="crispEdges"
+          />
+          <polygon
+            points="116,116 392,116 392,278 376,278 376,298 358,298 358,316 340,316 340,334 322,334 322,352 304,352 304,370 286,370 286,388 238,388 238,394 116,394 116,182 134,182 134,166 150,166 150,150 168,150 168,134 184,134 184,116"
+            fill="#111111"
+            shapeRendering="crispEdges"
+          />
+          <rect x="104" y="250" width="12" height="110" fill="#111111" shapeRendering="crispEdges" />
+        </g>
+
         <polygon
           points="86,86 432,86 432,292 416,292 416,312 398,312 398,332 380,332 380,350 362,350 362,368 344,368 344,386 326,386 326,404 274,404 274,424 86,424 86,264 102,264 102,244 118,244 118,168 136,168 136,152 152,152 152,136 170,136 170,120 186,120 186,104 202,104 202,86"
           fill="url(#logo-rim)"
