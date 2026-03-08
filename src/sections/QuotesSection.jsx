@@ -155,8 +155,8 @@ export default function QuotesSection({ reduceMotion }) {
   const backCardTwoY = useTransform(stickerTime, (value) => (reduceMotion ? 0 : Math.cos(value / 1240) * 7))
   const backCardTwoRotate = useTransform(stickerTime, (value) => (reduceMotion ? 7 : 7 + Math.cos(value / 1720) * 1.6))
   const statCards = [
-    { label: 'Message fit', value: featuredQuote.messageFit, tone: 'bg-[#ffe56f] text-[#111111]' },
-    { label: 'Proof points', value: featuredQuote.proofPoints, tone: 'bg-white text-[#111111]' },
+    { label: 'Satisfaction', value: featuredQuote.messageFit, tone: 'bg-[#ffe56f] text-[#111111]' },
+    { label: 'Case notes', value: featuredQuote.proofPoints, tone: 'bg-white text-[#111111]' },
   ]
 
   const handleSelectQuote = (selectedIndex) => {
@@ -183,20 +183,20 @@ export default function QuotesSection({ reduceMotion }) {
               rotate: stickerRotate,
             }}
           >
-            Featured voice
+            Featured client
           </MotionDiv>
 
           <div className="relative">
             <div className="grid gap-0 border-b-4 border-black bg-[linear-gradient(90deg,#f4f1eb_0%,#d9d0ff_100%)] px-5 py-4 text-[#111111] sm:grid-cols-[1fr_auto] sm:items-center">
               <div>
-                <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">Signal received</p>
+                <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">Field proof</p>
                 <p className="mt-2 max-w-sm text-sm leading-6 text-[#3d3d3d]">
-                  The proof section now behaves like a live endorsement board instead of a single static portrait.
+                  Teams use the reports to justify repairs, plan maintenance windows, and document site conditions without manual climbs.
                 </p>
               </div>
               <div className="mt-4 inline-flex items-center gap-2 border-4 border-black bg-white px-3 py-2 text-xs font-semibold uppercase sm:mt-0">
                 <span className="h-2.5 w-2.5 border-2 border-black bg-[#6d59ff]" />
-                {quotes.length} live notes
+                {quotes.length} field notes
               </div>
             </div>
 
@@ -244,7 +244,7 @@ export default function QuotesSection({ reduceMotion }) {
               <div className="grid gap-4 sm:grid-cols-3">
                 {featuredQuote.notes.map((item) => (
                   <div key={item} className="pixel-panel border-4 border-black bg-white px-4 py-4 text-[#111111]">
-                    <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">Consensus</p>
+                    <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">Takeaway</p>
                     <p className="mt-3 text-sm font-semibold uppercase leading-6">{item}</p>
                   </div>
                 ))}
@@ -266,10 +266,10 @@ export default function QuotesSection({ reduceMotion }) {
           <div className="relative">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.2em] text-white/90">
-                They said, then shipped
+                Operators, not theorists
               </p>
               <div className="inline-flex border-4 border-black bg-white px-3 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-[#111111]">
-                3 voices, one read
+                3 voices, one service
               </div>
             </div>
 
@@ -295,7 +295,7 @@ export default function QuotesSection({ reduceMotion }) {
             </AnimatePresence>
 
             <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/72">
-              Click any standby voice or quote card to swap the lead.
+              Click any standby voice or quote card to swap the featured field note.
             </p>
 
               <div className="mt-10 grid gap-4 md:grid-cols-3">

@@ -45,7 +45,7 @@ export default function HeroSection({ reduceMotion, onNavigate }) {
               }
         }
       >
-        New Drop
+        Live airspace
       </MotionDiv>
 
       <MotionDiv
@@ -60,7 +60,7 @@ export default function HeroSection({ reduceMotion, onNavigate }) {
               }
         }
       >
-        Checkpoint
+        48h report
       </MotionDiv>
 
       <div className="relative grid gap-12 px-6 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-12">
@@ -71,13 +71,13 @@ export default function HeroSection({ reduceMotion, onNavigate }) {
         >
 
           <h1 className="max-w-2xl text-[clamp(3rem,8vw,6.5rem)] font-black uppercase leading-[0.88] tracking-[-0.08em]">
-            Pixel retro
-            <span className="block text-[#6d59ff]">with motion</span>
+            Drone inspections
+            <span className="block text-[#6d59ff]">without shutdowns</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-7 text-[#333333] sm:text-lg">
-            A Vite-powered React landing page with browser chrome, sticker layers, neon gradients,
-            game-like panels, and animated transitions that feel custom instead of template-made.
+            SkyGrid coordinates licensed pilots, thermal passes, and annotated reports for roofs,
+            solar arrays, warehouses, and hard-to-reach infrastructure.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -89,7 +89,7 @@ export default function HeroSection({ reduceMotion, onNavigate }) {
                 onNavigate('#stack')
               }}
             >
-              Explore Build
+              See Process
             </a>
             <a
               href="#signal"
@@ -99,12 +99,12 @@ export default function HeroSection({ reduceMotion, onNavigate }) {
                 onNavigate('#signal')
               }}
             >
-              Watch Scroll
+              View Coverage
             </a>
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {['Layered stickers', 'Parallax motion', 'Responsive grids'].map((item) => (
+            {['Licensed pilots', 'Thermal overlays', 'Shareable reports'].map((item) => (
               <div key={item} className="pixel-panel border-4 border-black bg-white px-4 py-4">
                 <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">
                   Ready

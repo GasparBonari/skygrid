@@ -1,143 +1,143 @@
 export const navItems = [
   { label: 'Home', href: '#home' },
-  { label: 'Stack', href: '#stack' },
-  { label: 'Signal', href: '#signal' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'Process', href: '#stack' },
+  { label: 'Coverage', href: '#signal' },
+  { label: 'Plans', href: '#pricing' },
 ]
 
 export const tickerItems = [
-  'PIXEL GRID',
-  'SCROLL FX',
-  'SAVE STATE UI',
-  'STICKER STACKS',
-  'BROWSER CHROME',
-  'ARCADE CTA',
+  'ROOF SCANS',
+  'SOLAR CHECKS',
+  'THERMAL PASSES',
+  'ORTHO MAPS',
+  'PILOT NETWORK',
+  '48H DELIVERY',
 ]
 
 export const steps = [
   {
     number: '01',
-    title: 'Boot the scene',
-    copy: 'Start with a faux desktop frame, a visible grid, and a strong palette so every section looks like part of the same cartridge.',
+    title: 'Brief the site',
+    copy: 'Drop a pin, choose the inspection goal, and attach access notes so the flight path is approved before anyone travels.',
   },
   {
     number: '02',
-    title: 'Layer the stickers',
-    copy: 'Mix badges, icons, and clipped-corner cards to get that scrapbook-meets-game-menu feeling the reference leans on.',
+    title: 'Launch the route',
+    copy: 'Licensed pilots capture roofs, facades, and hard-to-reach assets with repeatable paths, safety checks, and live weather review.',
   },
   {
     number: '03',
-    title: 'Animate the route',
-    copy: 'Use parallax, reveals, and accordion transitions so the page feels playable instead of static.',
+    title: 'Review the findings',
+    copy: 'Receive stitched maps, thermal overlays, and issue annotations in a dashboard your ops team can share the same day.',
   },
 ]
 
 export const features = [
   {
-    title: 'Browser Window Hero',
-    copy: 'Retro chrome, large headline, and a stacked pixel illustration that moves slightly with scroll.',
-    badge: 'UI',
+    title: 'Roof Health Surveys',
+    copy: 'Spot punctures, ponding, cracked flashing, and wear patterns without sending crews across every surface.',
+    badge: 'ROOF',
   },
   {
-    title: 'Sticker Cloud',
-    copy: 'Floating tags, counters, and micro-panels that break the grid without making the layout messy.',
-    badge: 'FX',
+    title: 'Solar Field Checks',
+    copy: 'Verify panel alignment, hot cells, and row-level anomalies across large arrays in a single repeatable mission.',
+    badge: 'ENERGY',
   },
   {
-    title: 'Quest Board Sections',
-    copy: 'Each content block reads like a mission card: headline, reward, and one strong visual anchor.',
-    badge: 'FLOW',
+    title: 'Facade And Tower Passes',
+    copy: 'Inspect vertical assets, difficult elevations, and exposed structure without lifts blocking the site all day.',
+    badge: 'ACCESS',
   },
   {
-    title: 'Responsive Arcade Footer',
-    copy: 'Dense black footer, pixel skyline trim, and a final CTA that lands like a boss screen.',
-    badge: 'END',
+    title: 'Thermal Leak Detection',
+    copy: 'Overlay heat signatures on captured imagery to surface moisture intrusion, insulation gaps, and electrical risk.',
+    badge: 'THERM',
   },
 ]
 
 export const quotes = [
   {
-    name: 'Jordan',
-    role: 'Founder / Demo build',
-    quote: 'It feels like a product site and a game menu at the same time. That tension is exactly why it sticks.',
-    messageFit: '98%',
-    proofPoints: '3',
-    notes: ['Clear hierarchy', 'Reads as one system', 'Retro, not dated'],
-  },
-  {
-    name: 'Mina',
-    role: 'Creative dev',
-    quote: 'The transitions make the page read as one continuous environment instead of disconnected blocks.',
-    messageFit: '96%',
-    proofPoints: '4',
-    notes: ['Continuous flow', 'Transitions connect', 'Motion stays usable'],
-  },
-  {
-    name: 'Ari',
-    role: 'Brand designer',
-    quote: 'The browser frame and sticker chaos give it nostalgia, but the layout still feels modern enough to ship.',
+    name: 'Leah',
+    role: 'Facilities manager / Retail portfolio',
+    quote: 'We stopped sending vendors to climb every roof. The report shows what matters and gives us proof we can forward immediately.',
     messageFit: '97%',
+    proofPoints: '3',
+    notes: ['Vendor trips reduced', 'Photo evidence attached', 'Easy to forward'],
+  },
+  {
+    name: 'Owen',
+    role: 'Operations lead / Solar installer',
+    quote: 'The thermal layer helped us find underperforming strings before the client noticed a drop in output.',
+    messageFit: '95%',
+    proofPoints: '4',
+    notes: ['Thermal anomalies found', 'Faster maintenance queue', 'Output risk flagged'],
+  },
+  {
+    name: 'Priya',
+    role: 'Asset director / Logistics campus',
+    quote: 'We booked three warehouses in one week and finally had one reporting format across all sites.',
+    messageFit: '98%',
     proofPoints: '5',
-    notes: ['Nostalgia lands', 'Modern enough to ship', 'Visual language holds'],
+    notes: ['Multi-site rollout', 'Consistent reporting', 'Clear issue priority'],
   },
 ]
 
 export const plans = [
   {
-    name: 'Starter',
-    monthlyPrice: '€19',
-    annualPrice: '€15',
-    annualSavings: 'Save €48 yearly',
-    priceSuffix: '/month',
-    modeLabel: 'Solo launch',
-    copy: 'One-page retro landing page with core motion and responsive polish.',
-    cta: 'Start Run',
-    features: ['Responsive build', 'Motion transitions', 'Tailwind component system'],
-  },
-  {
-    name: 'Squad',
-    monthlyPrice: '€42',
-    annualPrice: '€34',
+    name: 'Site',
+    monthlyPrice: '€39',
+    annualPrice: '€31',
     annualSavings: 'Save €96 yearly',
     priceSuffix: '/month',
-    modeLabel: 'Team system',
-    copy: 'Expanded sections, sticker system, custom transitions, and reusable component patterns.',
-    cta: 'Join Party',
-    featured: true,
-    features: ['Expanded sections', 'Sticker system', 'Reusable patterns'],
+    modeLabel: 'One property',
+    copy: 'Recurring drone checks for a single active site with issue summaries and downloadable inspection reports.',
+    cta: 'Book Site',
+    features: ['1 active site', 'Quarterly survey slots', 'PDF issue reports'],
   },
   {
-    name: 'Boss Mode',
-    monthlyPrice: '€77',
-    annualPrice: '€63',
-    annualSavings: 'Save €168 yearly',
+    name: 'Fleet',
+    monthlyPrice: '€89',
+    annualPrice: '€71',
+    annualSavings: 'Save €216 yearly',
     priceSuffix: '/month',
-    modeLabel: 'Campaign push',
-    copy: 'Advanced motion scenes, launch-ready copy blocks, and extra promo surfaces for campaigns.',
-    cta: 'Beat Level',
-    features: ['Advanced motion scenes', 'Launch-ready copy', 'Promo surfaces'],
+    modeLabel: 'Growing portfolio',
+    copy: 'Coverage for multiple locations with thermal add-ons, trend history, and shared access for operations teams.',
+    cta: 'Open Fleet',
+    featured: true,
+    features: ['5 active sites', 'Thermal overlays', 'Shared team workspace'],
+  },
+  {
+    name: 'Command',
+    monthlyPrice: '€149',
+    annualPrice: '€119',
+    annualSavings: 'Save €360 yearly',
+    priceSuffix: '/month',
+    modeLabel: 'Regional ops',
+    copy: 'Enterprise scheduling, repeat mission templates, and priority review for distributed property or energy teams.',
+    cta: 'Talk Ops',
+    features: ['Unlimited sites', 'Priority review', 'Repeat mission templates'],
   },
 ]
 
 export const faqs = [
   {
-    question: 'Why React + Vite for this style?',
+    question: 'Do you handle flight permissions and pilot compliance?',
     answer:
-      'It gives you full control over layout and timing. That matters when the design depends on layered motion, clipped cards, and precise transitions.',
+      'Yes. SkyGrid schedules licensed local pilots, checks airspace constraints, and confirms the paperwork required for the mission profile before dispatch.',
   },
   {
-    question: 'Where does Tailwind help here?',
+    question: 'What happens if weather interrupts the survey?',
     answer:
-      'Utility classes make the responsive spacing and visual rhythm fast to iterate, while custom CSS handles the pixel-specific effects and marquee details.',
+      'If wind, rain, or light conditions compromise capture quality, the flight is rescheduled into the next safe window at no extra charge.',
   },
   {
-    question: 'Can this stay performant with animation?',
+    question: 'How fast do we get the report and imagery?',
     answer:
-      'Yes, if motion stays mostly on transforms and opacity. This build keeps the expensive effects lightweight and avoids over-animating every element.',
+      'Standard delivery lands within 48 hours, and priority plans move urgent reviews faster when a site issue needs same-week action.',
   },
   {
-    question: 'Could this become a full product site?',
+    question: 'Can your team work with our maintenance vendors?',
     answer:
-      'Yes. The current structure is already set up like a reusable system: hero, process, feature board, proof, pricing, FAQ, and footer CTA.',
+      'Yes. Reports are built to be shareable, with annotated photos, map views, and issue lists that vendors can use to scope repairs without a second visit.',
   },
 ]

@@ -74,9 +74,9 @@ export default function SignalSection({ reduceMotion }) {
           transition={reduceMotion ? { duration: 0 } : { duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
           <SectionHeading
-            eyebrow="Signal board"
-            title="Layered content blocks with enough variation to stay surprising"
-            copy="Instead of repeating the same safe card over and over, the page shifts between a dashboard panel, stacked notes, micro-feature tiles, and a quote screen."
+            eyebrow="Coverage board"
+            title="Inspection programs built for roofs, facades, solar fields, and repeat visits"
+            copy="Instead of selling one generic drone package, the board breaks coverage into clear job types so teams can choose what matters fast."
           />
 
           <MotionDiv
@@ -92,10 +92,10 @@ export default function SignalSection({ reduceMotion }) {
             <div className="signal-rack__header">
               <div>
                 <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.22em] text-[#6d59ff]">
-                  Card deployment
+                  Coverage rack
                 </p>
                 <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-[#111111]">
-                  Signal channel stabilised
+                  Signal channel live
                 </p>
               </div>
               <div className="signal-rack__meter" aria-hidden="true">
@@ -166,13 +166,13 @@ export default function SignalSection({ reduceMotion }) {
                   whileHover={reduceMotion ? undefined : { y: -4 }}
                 >
                   <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">
-                    Prompt lab
+                    Mission brief
                   </p>
                   <h3 className="mt-3 text-2xl font-black uppercase leading-none tracking-[-0.06em]">
-                    Design the hero like a game launch screen
+                    Capture the roof before the next storm cycle
                   </h3>
                   <p className="mt-4 text-sm leading-7 text-[#3d3d3d]">
-                    Mix thick borders, neon shadows, clipped corners, and one oversized illustration to establish the visual rules early.
+                    The dispatch board combines site notes, asset priorities, and flight windows so the pilot arrives with a route instead of improvising on site.
                   </p>
                 </MotionArticle>
 
@@ -183,11 +183,11 @@ export default function SignalSection({ reduceMotion }) {
                     variants={displayCardVariants}
                     whileHover={reduceMotion ? undefined : { y: -4, rotate: -1 }}
                   >
-                    <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em]">Scene tags</p>
+                    <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em]">Asset tags</p>
                     <ul className="mt-4 space-y-3 text-sm font-semibold uppercase">
-                      <li>Grid paper</li>
-                      <li>Pixel shadows</li>
-                      <li>Desktop chrome</li>
+                      <li>Roof decks</li>
+                      <li>Solar strings</li>
+                      <li>Facades</li>
                     </ul>
                   </MotionArticle>
                   <MotionArticle
@@ -196,9 +196,9 @@ export default function SignalSection({ reduceMotion }) {
                     variants={displayCardVariants}
                     whileHover={reduceMotion ? undefined : { y: -4, rotate: 1 }}
                   >
-                    <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">Motion loop</p>
+                    <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">Delivery loop</p>
                     <p className="mt-4 text-sm leading-7 text-[#3d3d3d]">
-                      Use reveal transitions, a slow marquee, and tiny floating stickers instead of overwhelming constant motion.
+                      Imagery, annotations, and thermal overlays are packaged into one report the same team can review, share, and compare later.
                     </p>
                   </MotionArticle>
                 </div>

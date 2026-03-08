@@ -115,7 +115,7 @@ export default function SiteHeader({
                 onNavigate('#pricing')
               }}
             >
-              Start Run
+              Book Survey
             </a>
           </div>
         ) : null}

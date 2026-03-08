@@ -34,7 +34,7 @@ const logoParticles = [
 
 export default function HeaderLogoArt({
   className = '',
-  ariaLabel = 'PXL Studio logo',
+  ariaLabel = 'SkyGrid Ops logo',
   reduceMotion = false,
   scrollProgress,
 }) {

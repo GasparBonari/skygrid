@@ -41,10 +41,10 @@ export default function NotFoundSection({ attemptedAddress, onNavigate, reduceMo
         <div>
           <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.2em] text-[#c8bcff]">Route rejected</p>
           <h1 className="mt-5 text-[clamp(2.6rem,7vw,5.5rem)] font-black uppercase leading-[0.9] tracking-[-0.08em]">
-            Pixel 404
+            SkyGrid 404
           </h1>
           <p className="mt-5 max-w-xl text-base leading-7 text-white/78 sm:text-lg">
-            That address does not exist inside this browser shell. Type a valid route or jump back into the live page.
+            That address does not exist inside mission control. Type a valid route or jump back into the live survey page.
           </p>
 
           <div className="pixel-panel mt-8 border-4 border-black bg-white/12 p-4 text-left backdrop-blur-sm">
@@ -58,14 +58,14 @@ export default function NotFoundSection({ attemptedAddress, onNavigate, reduceMo
               onClick={() => onNavigate('#home')}
               className="pixel-button bg-[linear-gradient(180deg,#7f80ff_0%,#6d59ff_52%,#f5a9db_100%)] px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-white"
             >
-              Boot home
+              Open home
             </button>
             <button
               type="button"
               onClick={() => onNavigate('#pricing')}
               className="pixel-button bg-white px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-[#111111]"
             >
-              Open pricing
+              View plans
             </button>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function NotFoundSection({ attemptedAddress, onNavigate, reduceMo
           </div>
           <div className="mt-8 flex items-center justify-center gap-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#efe7ff]">
             <span className="inline-block h-3 w-3 border border-white bg-[#7f80ff] shadow-[2px_2px_0_#000000]" />
-            <span>Recovered through browser chrome</span>
+            <span>Recovered through mission console</span>
           </div>
         </div>
       </div>

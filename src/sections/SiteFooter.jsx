@@ -1,5 +1,3 @@
-import PixelLogo from '../components/PixelLogo'
-
 const skylineHeights = [4, 6, 8, 7, 5, 6, 8, 6, 5, 4, 6, 7, 8, 6, 5, 7, 6, 8, 7, 5, 6, 4, 6, 7, 5, 8, 6, 7, 8, 5, 6, 8, 7, 6, 8, 5]
 
 const skylineCutouts = new Set([
@@ -37,12 +35,12 @@ const floatingPixels = [
 
 const sectionLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'Stack', href: '#stack' },
-  { label: 'Signal', href: '#signal' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'Process', href: '#stack' },
+  { label: 'Coverage', href: '#signal' },
+  { label: 'Plans', href: '#pricing' },
 ]
 
-const stackItems = ['React', 'Vite', 'Motion', 'Tailwind']
+const stackItems = ['Roofs', 'Solar', 'Facades', 'Thermal']
 
 export default function SiteFooter({ onNavigate, shellWidthClass = 'w-[min(92vw,1180px)]' }) {
   return (
@@ -88,11 +86,10 @@ export default function SiteFooter({ onNavigate, shellWidthClass = 'w-[min(92vw,
                 Final checkpoint
               </p>
               <h2 className="mt-5 max-w-4xl text-[clamp(2.8rem,6vw,5.6rem)] font-black leading-[0.9] tracking-[-0.08em]">
-                End Your Creative Block
+                Book the next site sweep
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-7 text-white/72 sm:text-lg">
-                Finish with a dense black outro, one clear CTA, and a pixel skyline that feels like the page is
-                dissolving into the final screen.
+                Wrap the page with one clear action: schedule a drone inspection, compare plans, or return to mission control.
               </p>
             </div>
 
@@ -104,21 +101,20 @@ export default function SiteFooter({ onNavigate, shellWidthClass = 'w-[min(92vw,
                 onNavigate('#home')
               }}
             >
-              <span className="text-[#f4f1eb]">Boot Homepage</span>
+              <span className="text-[#f4f1eb]">Open Mission</span>
             </a>
           </div>
 
           <div className="mt-16 grid gap-12 border-t border-white/10 pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.9fr_0.9fr]">
             <div className="max-w-sm">
-              <div className="flex items-end gap-4">
-                <PixelLogo variant="header" className="translate-y-[-2px]" ariaHidden />
+              <div className="flex items-center gap-4">
+                <img src="/icon.png" alt="" aria-hidden="true" className="h-12 w-12 object-contain sm:h-14 sm:w-14" />
                 <p className="font-[var(--font-display)] text-[clamp(1.75rem,3vw,2.8rem)] leading-none tracking-[-0.06em] text-[#f4f1eb]">
-                  PXL Studio
+                  SkyGrid Ops
                 </p>
               </div>
               <p className="mt-8 text-base leading-8 text-white/70">
-                The whole build stays consistent because the footer keeps the same rules: sharp borders, pixel rhythm,
-                and one strong path back to the start.
+                SkyGrid helps property, energy, and logistics teams inspect hard-to-reach assets without scaffolding, shutdowns, or blurry documentation.
               </p>
             </div>
 
@@ -145,7 +141,7 @@ export default function SiteFooter({ onNavigate, shellWidthClass = 'w-[min(92vw,
 
             <div>
               <p className="font-[var(--font-display)] text-[11px] uppercase tracking-[0.2em] text-white/38">
-                Stack
+                Coverage
               </p>
               <div className="mt-6 grid gap-4">
                 {stackItems.map((item) => (

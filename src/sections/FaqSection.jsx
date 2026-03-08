@@ -46,18 +46,18 @@ export default function FaqSection({ openFaq, setOpenFaq, reduceMotion }) {
         >
           <SectionHeading
             eyebrow="FAQ"
-            title="Questions before launch"
-            copy="The accordion keeps the lower part of the page interactive. It also breaks up the visual rhythm before the final footer CTA."
+            title="Questions before dispatch"
+            copy="The accordion covers the usual operational blockers before a facilities, logistics, or solar team books a flight."
           />
 
           <div className="faq-sidebar pixel-panel mt-8 border-4 border-black p-5">
             <div className="faq-sidebar__header">
               <div>
                 <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.22em] text-[#6d59ff]">
-                  Support relay
+                  Ops desk
                 </p>
                 <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-[#111111]">
-                  Answers ready for launch
+                  Answers ready for dispatch
                 </p>
               </div>
               <div className="faq-sidebar__lights" aria-hidden="true">
@@ -70,7 +70,7 @@ export default function FaqSection({ openFaq, setOpenFaq, reduceMotion }) {
             <div className="mt-5 grid gap-3">
               <div className="faq-sidebar__stat">
                 <span className="faq-sidebar__label">Reply time</span>
-                <strong>&lt; 1 scroll</strong>
+                <strong>&lt; 1 business day</strong>
               </div>
               <div className="faq-sidebar__stat">
                 <span className="faq-sidebar__label">Coverage</span>
@@ -78,7 +78,7 @@ export default function FaqSection({ openFaq, setOpenFaq, reduceMotion }) {
               </div>
               <div className="faq-sidebar__stat">
                 <span className="faq-sidebar__label">Mode</span>
-                <strong>Interface-first</strong>
+                <strong>Site-first</strong>
               </div>
             </div>
           </div>
@@ -93,8 +93,8 @@ export default function FaqSection({ openFaq, setOpenFaq, reduceMotion }) {
         >
           <div className="faq-stack__grid" aria-hidden="true" />
           <div className="faq-stack__header">
-            <span>Open one channel at a time</span>
-            <span className="faq-stack__header-tag">FAQ</span>
+            <span>Open one answer at a time</span>
+            <span className="faq-stack__header-tag">OPS</span>
           </div>
 
           {faqs.map((item, index) => {

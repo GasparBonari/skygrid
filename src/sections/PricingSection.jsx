@@ -37,9 +37,9 @@ export default function PricingSection({ reduceMotion, onNavigate }) {
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
-          eyebrow="Start the run"
-          title="Pricing cards that feel like unlockable modes"
-          copy="The row now behaves more like a selector: switch billing cadence, compare plan identities fast, and let hover preview the higher-energy launch state."
+          eyebrow="Plans"
+          title="Subscription tiers for one site, a growing portfolio, or a full regional operation"
+          copy="Billing still toggles the same way, but the plans now describe inspection coverage, reporting depth, and scheduling priority."
         />
 
         <div className="pixel-panel inline-flex gap-2 border-4 border-black bg-white p-2">

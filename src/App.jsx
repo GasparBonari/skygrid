@@ -13,7 +13,7 @@ import SiteFooter from './sections/SiteFooter'
 import TickerStrip from './sections/TickerStrip'
 
 const MotionDiv = motion.div
-const BASE_ADDRESS = 'pixel-control://launch-sequence'
+const BASE_ADDRESS = 'skygrid://mission-control'
 const SHUTDOWN_EFFECT_DURATION_MS = 1100
 const sectionRouteMap = {
   '': '#home',

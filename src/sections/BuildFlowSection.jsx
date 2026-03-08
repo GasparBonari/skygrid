@@ -23,9 +23,9 @@ export default function BuildFlowSection({ reduceMotion }) {
         transition={reduceMotion ? { duration: 0 } : { duration: 0.55, ease: revealEase }}
       >
         <SectionHeading
-          eyebrow="Build flow"
-          title="A one-page layout that reads like a playable interface"
-          copy="The reference leans on scrolling story beats, clipped panels, and nostalgic micro-details. This build mirrors that structure, but keeps it clean enough to ship."
+          eyebrow="Mission flow"
+          title="Aerial inspections that move from site brief to report in one route"
+          copy="Each stage matches the real service flow: brief the property, fly the route, and deliver an inspection pack the ops team can act on."
         />
       </MotionDiv>
 
@@ -33,10 +33,10 @@ export default function BuildFlowSection({ reduceMotion }) {
         <div className="build-flow-board__header">
           <div>
             <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.22em] text-[#6d59ff]">
-              Workflow map
+              Mission map
             </p>
             <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-[#111111]">
-              One connected route
+              Three linked stages
             </p>
           </div>
           <div className="build-flow-board__status" aria-hidden="true">
