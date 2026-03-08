@@ -60,16 +60,25 @@ export const quotes = [
     name: 'Jordan',
     role: 'Founder / Demo build',
     quote: 'It feels like a product site and a game menu at the same time. That tension is exactly why it sticks.',
+    messageFit: '98%',
+    proofPoints: '3',
+    notes: ['Clear hierarchy', 'Reads as one system', 'Retro, not dated'],
   },
   {
     name: 'Mina',
     role: 'Creative dev',
     quote: 'The transitions make the page read as one continuous environment instead of disconnected blocks.',
+    messageFit: '96%',
+    proofPoints: '4',
+    notes: ['Continuous flow', 'Transitions connect', 'Motion stays usable'],
   },
   {
     name: 'Ari',
     role: 'Brand designer',
     quote: 'The browser frame and sticker chaos give it nostalgia, but the layout still feels modern enough to ship.',
+    messageFit: '97%',
+    proofPoints: '5',
+    notes: ['Nostalgia lands', 'Modern enough to ship', 'Visual language holds'],
   },
 ]
 
