@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import SectionHeading from '../components/SectionHeading'
+import SignalDroneArena from '../components/SignalDroneArena'
 import { features } from '../data/siteContent'
 
 const MotionDiv = motion.div
@@ -45,7 +46,7 @@ export default function SignalSection({ reduceMotion }) {
         </MotionDiv>
 
         <MotionDiv
-          className="relative"
+          className="relative flex flex-col"
           initial={{ opacity: 0, x: reduceMotion ? 0 : 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -55,7 +56,6 @@ export default function SignalSection({ reduceMotion }) {
             <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(109,89,255,0.85)_0%,rgba(17,17,17,0.88)_55%,rgba(255,168,219,0.6)_100%)]" />
             <div className="scanlines absolute inset-0 opacity-30" />
             <div className="relative">
-
               <div className="grid gap-4">
                 <div className="pixel-panel border-4 border-black bg-white p-4 text-[#111111]">
                   <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">
@@ -89,9 +89,7 @@ export default function SignalSection({ reduceMotion }) {
             </div>
           </div>
 
-          <div className="pointer-events-none absolute -bottom-5 right-5 hidden border-4 border-black bg-white px-3 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] lg:block">
-            Save State
-          </div>
+          <SignalDroneArena reduceMotion={reduceMotion} />
         </MotionDiv>
       </div>
     </section>
