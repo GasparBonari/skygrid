@@ -394,7 +394,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleReopen}
-                      className="pixel-button mt-8 bg-[linear-gradient(180deg,#7f80ff_0%,#6d59ff_52%,#f5a9db_100%)] px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-white"
+                      className="pixel-button mt-8 bg-[linear-gradient(180deg,#7f80ff_0%,#6d59ff_52%,#f5a9db_100%)] px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-black"
                     >
                       Display again
                     </button>
