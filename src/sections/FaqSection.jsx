@@ -91,11 +91,10 @@ export default function FaqSection({ openFaq, setOpenFaq, reduceMotion }) {
           viewport={{ once: true, amount: 0.2 }}
           variants={stackVariants}
         >
-          {/* <div className="faq-stack__sweep" aria-hidden="true" /> */}
           <div className="faq-stack__grid" aria-hidden="true" />
           <div className="faq-stack__header">
             <span>Open one channel at a time</span>
-            <span className="faq-stack__header-tag">LIVE FAQ</span>
+            <span className="faq-stack__header-tag">FAQ</span>
           </div>
 
           {faqs.map((item, index) => {
