@@ -28,6 +28,43 @@ const sectionRouteMap = {
   '#pricing': '#pricing',
 }
 
+function scrollToSection(section, reduceMotion) {
+  if (typeof window === 'undefined') {
+    return () => {}
+  }
+
+  let frameId = 0
+  let attempts = 0
+  const maxAttempts = 45
+
+  const syncScrollPosition = () => {
+    if (section === '#home') {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+      return
+    }
+
+    const target = document.querySelector(section)
+
+    if (target) {
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+      return
+    }
+
+    if (attempts >= maxAttempts) {
+      return
+    }
+
+    attempts += 1
+    frameId = window.requestAnimationFrame(syncScrollPosition)
+  }
+
+  frameId = window.requestAnimationFrame(syncScrollPosition)
+
+  return () => {
+    window.cancelAnimationFrame(frameId)
+  }
+}
+
 function formatAddress(section = '#home') {
   return section === '#home' ? BASE_ADDRESS : `${BASE_ADDRESS}${section.replace('#', '/')}`
 }
@@ -88,7 +125,9 @@ export default function App() {
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 22, mass: 0.2 })
   const tapeShift = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : [0, -180])
-  const shellWidthClass = windowState.maximized ? 'w-[min(96vw,1380px)]' : 'w-[min(92vw,1180px)]'
+  const shellWidthClass = windowState.maximized
+    ? 'w-[calc(100vw-1rem)] max-w-[1380px]'
+    : 'w-[calc(100vw-1.5rem)] max-w-[1180px]'
 
   const handleNavigate = (section) => {
     const canonicalAddress = formatAddress(section)
@@ -107,6 +146,8 @@ export default function App() {
     const nextUrl = new URL(window.location.href)
     nextUrl.hash = section === '#home' ? '' : section
     window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`)
+
+    scrollToSection(section, reduceMotion)
   }
 
   const handleAddressSubmit = (event) => {
@@ -176,36 +217,7 @@ export default function App() {
       return undefined
     }
 
-    let frameId = 0
-    let attempts = 0
-    const maxAttempts = 45
-
-    const syncScrollPosition = () => {
-      if (routeState.section === '#home') {
-        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
-        return
-      }
-
-      const target = document.querySelector(routeState.section)
-
-      if (target) {
-        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
-        return
-      }
-
-      if (attempts >= maxAttempts) {
-        return
-      }
-
-      attempts += 1
-      frameId = window.requestAnimationFrame(syncScrollPosition)
-    }
-
-    frameId = window.requestAnimationFrame(syncScrollPosition)
-
-    return () => {
-      window.cancelAnimationFrame(frameId)
-    }
+    return scrollToSection(routeState.section, reduceMotion)
   }, [reduceMotion, routeState.mode, routeState.section])
 
   useEffect(() => {
@@ -318,7 +330,7 @@ export default function App() {
                   exit={{ opacity: 0, y: reduceMotion ? 0 : -18 }}
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <main className={`mx-auto flex ${shellWidthClass} flex-col gap-8 pb-16 pt-6 transition-[width] duration-300`}>
+                  <main className={`mx-auto flex ${shellWidthClass} flex-col gap-6 pb-14 pt-5 transition-[width] duration-300 sm:gap-8 sm:pb-16 sm:pt-6`}>
                     <HeroSection reduceMotion={reduceMotion} onNavigate={handleNavigate} />
                     <TickerStrip tapeShift={tapeShift} />
                     <BuildFlowSection reduceMotion={reduceMotion} />
@@ -338,7 +350,7 @@ export default function App() {
                   exit={{ opacity: 0, y: reduceMotion ? 0 : -18, scale: reduceMotion ? 1 : 1.01 }}
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <main className={`mx-auto flex ${shellWidthClass} flex-col gap-8 pb-16 pt-6 transition-[width] duration-300`}>
+                  <main className={`mx-auto flex ${shellWidthClass} flex-col gap-6 pb-14 pt-5 transition-[width] duration-300 sm:gap-8 sm:pb-16 sm:pt-6`}>
                     <NotFoundSection attemptedAddress={routeState.attemptedAddress} onNavigate={handleNavigate} reduceMotion={reduceMotion} />
                   </main>
                 </MotionDiv>

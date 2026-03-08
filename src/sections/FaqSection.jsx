@@ -36,7 +36,7 @@ export default function FaqSection({ openFaq, setOpenFaq, reduceMotion }) {
   }
 
   return (
-    <section className="faq-shell pixel-window overflow-hidden border-4 border-black px-6 py-10 lg:px-10">
+    <section className="faq-shell pixel-window overflow-hidden border-4 border-black px-5 py-8 sm:px-6 sm:py-10 lg:px-10">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <MotionDiv
           initial={{ opacity: 0, x: reduceMotion ? 0 : -24 }}

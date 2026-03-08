@@ -63,60 +63,26 @@ export default function HeroSection({ reduceMotion, onNavigate }) {
         48h report
       </MotionDiv>
 
-      <div className="relative grid gap-12 px-6 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-12">
+      <div className="relative grid gap-10 px-5 py-8 sm:px-6 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-10 lg:py-12">
         <MotionDiv
+          className="lg:col-start-1 lg:row-start-1"
           initial={{ opacity: 0, y: reduceMotion ? 0 : 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={reduceMotion ? { duration: 0 } : { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
         >
-
-          <h1 className="max-w-2xl text-[clamp(3rem,8vw,6.5rem)] font-black uppercase leading-[0.88] tracking-[-0.08em]">
+          <h1 className="max-w-2xl text-[clamp(2.75rem,11vw,6.5rem)] font-black uppercase leading-[0.9] tracking-[-0.08em]">
             Drone inspections
             <span className="block text-[#6d59ff]">without shutdowns</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-7 text-[#333333] sm:text-lg">
+          <p className="mt-6 max-w-xl text-[0.95rem] leading-7 text-[#333333] sm:text-lg">
             SkyGrid coordinates licensed pilots, thermal passes, and annotated reports for roofs,
             solar arrays, warehouses, and hard-to-reach infrastructure.
           </p>
-
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href="#stack"
-              className="pixel-button bg-white px-5 py-3 font-[var(--font-display)] px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-white"
-              onClick={(event) => {
-                event.preventDefault()
-                onNavigate('#stack')
-              }}
-            >
-              See Process
-            </a>
-            <a
-              href="#signal"
-              className="pixel-button bg-white px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em]"
-              onClick={(event) => {
-                event.preventDefault()
-                onNavigate('#signal')
-              }}
-            >
-              View Coverage
-            </a>
-          </div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {['Licensed pilots', 'Thermal overlays', 'Shareable reports'].map((item) => (
-              <div key={item} className="pixel-panel border-4 border-black bg-white px-4 py-4">
-                <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">
-                  Ready
-                </p>
-                <p className="mt-3 text-sm font-semibold uppercase leading-6">{item}</p>
-              </div>
-            ))}
-          </div>
         </MotionDiv>
 
         <MotionDiv
-          className="relative flex items-center justify-center"
+          className="relative flex items-center justify-center lg:col-start-2 lg:row-span-3 lg:row-start-1"
           style={{
             x: logoX,
             y: logoY,
@@ -128,9 +94,53 @@ export default function HeroSection({ reduceMotion, onNavigate }) {
           animate={{ opacity: 1, x: 0 }}
           transition={reduceMotion ? { duration: 0 } : { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
         >
-          <div className="relative aspect-square w-full max-w-[28rem] overflow-hidden">
+          <div className="relative aspect-square w-full max-w-[18rem] overflow-hidden sm:max-w-[22rem] lg:max-w-[28rem]">
             <HeaderLogoArt className="h-full w-full" reduceMotion={reduceMotion} scrollProgress={logoProgress} />
           </div>
+        </MotionDiv>
+
+        <MotionDiv
+          className="flex flex-col gap-4 sm:flex-row sm:flex-wrap lg:col-start-1 lg:row-start-2"
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.62, ease: [0.22, 1, 0.36, 1], delay: 0.14 }}
+        >
+          <a
+            href="#stack"
+            className="pixel-button w-full justify-center bg-[linear-gradient(180deg,#7f80ff_0%,#6d59ff_52%,#f5a9db_100%)] px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-white sm:w-auto"
+            onClick={(event) => {
+              event.preventDefault()
+              onNavigate('#stack')
+            }}
+          >
+            See Process
+          </a>
+          <a
+            href="#signal"
+            className="pixel-button w-full justify-center bg-white px-5 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] text-[#111111] sm:w-auto"
+            onClick={(event) => {
+              event.preventDefault()
+              onNavigate('#signal')
+            }}
+          >
+            View Coverage
+          </a>
+        </MotionDiv>
+
+        <MotionDiv
+          className="grid gap-4 sm:grid-cols-3 lg:col-start-1 lg:row-start-3"
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
+        >
+          {['Licensed pilots', 'Thermal overlays', 'Shareable reports'].map((item) => (
+            <div key={item} className="pixel-panel border-4 border-black bg-white px-4 py-4">
+              <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-[#6d59ff]">
+                Ready
+              </p>
+              <p className="mt-3 text-sm font-semibold uppercase leading-6">{item}</p>
+            </div>
+          ))}
         </MotionDiv>
       </div>
     </section>

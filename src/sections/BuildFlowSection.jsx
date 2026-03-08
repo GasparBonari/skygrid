@@ -14,7 +14,7 @@ export default function BuildFlowSection({ reduceMotion }) {
   return (
     <section
       id="stack"
-      className="build-flow-shell pixel-window pixel-cut overflow-hidden border-4 border-black px-6 py-10 lg:px-10"
+      className="build-flow-shell pixel-window pixel-cut overflow-hidden border-4 border-black px-5 py-8 sm:px-6 sm:py-10 lg:px-10"
     >
       <MotionDiv
         initial={{ opacity: 0, x: reduceMotion ? 0 : -24 }}

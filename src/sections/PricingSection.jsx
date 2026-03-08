@@ -33,7 +33,7 @@ export default function PricingSection({ reduceMotion, onNavigate }) {
   return (
     <section
       id="pricing"
-      className="pixel-window pixel-cut overflow-hidden border-4 border-black bg-[rgba(255,255,255,0.94)] px-6 py-10 lg:px-10"
+      className="pixel-window pixel-cut overflow-hidden border-4 border-black bg-[rgba(255,255,255,0.94)] px-5 py-8 sm:px-6 sm:py-10 lg:px-10"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
@@ -42,7 +42,7 @@ export default function PricingSection({ reduceMotion, onNavigate }) {
           copy="Billing still toggles the same way, but the plans now describe inspection coverage, reporting depth, and scheduling priority."
         />
 
-        <div className="pixel-panel inline-flex gap-2 border-4 border-black bg-white p-2">
+        <div className="pixel-panel inline-flex w-full gap-2 border-4 border-black bg-white p-2 sm:w-auto">
           {billingOptions.map((option) => {
             const isActive = option.id === billingCycle
 
@@ -50,7 +50,7 @@ export default function PricingSection({ reduceMotion, onNavigate }) {
               <MotionButton
                 key={option.id}
                 type="button"
-                className={`pixel-button px-4 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] cursor-pointer ${
+                className={`pixel-button flex-1 px-4 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] cursor-pointer sm:flex-none ${
                   isActive ? 'bg-[#111111] text-[#f4f1eb]' : 'bg-white text-[#111111]'
                 }`}
                 onClick={() => setBillingCycle(option.id)}
@@ -73,7 +73,7 @@ export default function PricingSection({ reduceMotion, onNavigate }) {
           return (
             <MotionArticle
               key={plan.name}
-              className="group pixel-panel pixel-cut relative overflow-hidden border-4 border-black bg-white p-6 text-[#111111]"
+              className="group pixel-panel pixel-cut relative overflow-hidden border-4 border-black bg-white p-5 text-[#111111] sm:p-6"
               initial={{ opacity: 0, y: reduceMotion ? 0 : 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
@@ -116,7 +116,7 @@ export default function PricingSection({ reduceMotion, onNavigate }) {
                     transition={reduceMotion ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <div className="flex items-end gap-3">
-                      <p className="text-5xl font-black tracking-[-0.08em] transition-colors duration-300 group-hover:text-white">{price}</p>
+                      <p className="text-4xl font-black tracking-[-0.08em] transition-colors duration-300 group-hover:text-white sm:text-5xl">{price}</p>
                       <p className="pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#4b4b4b] transition-colors duration-300 group-hover:text-white/74">
                         {plan.priceSuffix}
                       </p>
@@ -149,7 +149,7 @@ export default function PricingSection({ reduceMotion, onNavigate }) {
                 <div className="mt-auto pt-8">
                   <a
                     href="#home"
-                    className="pixel-button inline-flex bg-[#111111] px-4 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 group-hover:bg-white"
+                    className="pixel-button inline-flex w-full justify-center bg-[#111111] px-4 py-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 group-hover:bg-white"
                     onClick={(event) => {
                       event.preventDefault()
                       onNavigate('#home')

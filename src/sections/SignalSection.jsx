@@ -64,7 +64,7 @@ export default function SignalSection({ reduceMotion }) {
   return (
     <section
       id="signal"
-      className="pixel-window overflow-hidden border-4 border-black bg-[linear-gradient(180deg,rgba(235,233,255,0.95)_0%,rgba(255,255,255,0.95)_100%)] px-6 py-10 lg:px-10"
+      className="pixel-window overflow-hidden border-4 border-black bg-[linear-gradient(180deg,rgba(235,233,255,0.95)_0%,rgba(255,255,255,0.95)_100%)] px-5 py-8 sm:px-6 sm:py-10 lg:px-10"
     >
       <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <MotionDiv
