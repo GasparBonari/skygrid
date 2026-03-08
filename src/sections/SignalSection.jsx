@@ -55,9 +55,6 @@ export default function SignalSection({ reduceMotion }) {
             <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(109,89,255,0.85)_0%,rgba(17,17,17,0.88)_55%,rgba(255,168,219,0.6)_100%)]" />
             <div className="scanlines absolute inset-0 opacity-30" />
             <div className="relative">
-              <div className="mb-5 inline-flex border-2 border-white/70 px-3 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-white">
-                Live scene
-              </div>
 
               <div className="grid gap-4">
                 <div className="pixel-panel border-4 border-black bg-white p-4 text-[#111111]">
