@@ -71,52 +71,54 @@ export default function SiteHeader({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <a
-            href="#home"
-            className="flex items-center gap-3"
-            onClick={(event) => {
-              event.preventDefault()
-              onNavigate('#home')
-            }}
-          >
-            <img
-              src={headerLogo}
-              alt="logo"
-              aria-hidden="true"
-              className="h-12 w-12 object-contain"
-            />
-          </a>
+        {!isMinimized ? (
+          <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <a
+              href="#home"
+              className="flex items-center gap-3"
+              onClick={(event) => {
+                event.preventDefault()
+                onNavigate('#home')
+              }}
+            >
+              <img
+                src={headerLogo}
+                alt="logo"
+                aria-hidden="true"
+                className="h-12 w-12 object-contain"
+              />
+            </a>
 
-          <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
-            {navItems.map((item, index) => (
-              <Fragment key={item.label}>
-                {index > 0 ? <span className="font-[var(--font-display)] text-[8px] text-[#6d59ff]">+</span> : null}
-                <a
-                  href={item.href}
-                  className="transition-transform duration-200 hover:-translate-y-0.5"
-                  onClick={(event) => {
-                    event.preventDefault()
-                    onNavigate(item.href)
-                  }}
-                >
-                  {item.label}
-                </a>
-              </Fragment>
-            ))}
-          </nav>
+            <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+              {navItems.map((item, index) => (
+                <Fragment key={item.label}>
+                  {index > 0 ? <span className="font-[var(--font-display)] text-[8px] text-[#6d59ff]">+</span> : null}
+                  <a
+                    href={item.href}
+                    className="transition-transform duration-200 hover:-translate-y-0.5"
+                    onClick={(event) => {
+                      event.preventDefault()
+                      onNavigate(item.href)
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                </Fragment>
+              ))}
+            </nav>
 
-          <a
-            href="#pricing"
-            className="pixel-button bg-[linear-gradient(180deg,#7f80ff_0%,#6d59ff_52%,#f5a9db_100%)] px-4 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.14em] text-white"
-            onClick={(event) => {
-              event.preventDefault()
-              onNavigate('#pricing')
-            }}
-          >
-            Start Run
-          </a>
-        </div>
+            <a
+              href="#pricing"
+              className="pixel-button bg-[linear-gradient(180deg,#7f80ff_0%,#6d59ff_52%,#f5a9db_100%)] px-4 py-2 font-[var(--font-display)] text-[10px] uppercase tracking-[0.14em] text-white"
+              onClick={(event) => {
+                event.preventDefault()
+                onNavigate('#pricing')
+              }}
+            >
+              Start Run
+            </a>
+          </div>
+        ) : null}
       </MotionDiv>
     </header>
   )
