@@ -87,8 +87,6 @@ export default function App() {
   const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 22, mass: 0.2 })
-  const heroY = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : [0, 180])
-  const heroRotate = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : [0, 12])
   const tapeShift = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : [0, -180])
   const shellWidthClass = windowState.maximized ? 'w-[min(96vw,1380px)]' : 'w-[min(92vw,1180px)]'
 
@@ -321,7 +319,7 @@ export default function App() {
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <main className={`mx-auto flex ${shellWidthClass} flex-col gap-8 pb-16 pt-6 transition-[width] duration-300`}>
-                    <HeroSection reduceMotion={reduceMotion} heroY={heroY} heroRotate={heroRotate} onNavigate={handleNavigate} />
+                    <HeroSection reduceMotion={reduceMotion} onNavigate={handleNavigate} />
                     <TickerStrip tapeShift={tapeShift} />
                     <BuildFlowSection reduceMotion={reduceMotion} />
                     <SignalSection reduceMotion={reduceMotion} />

@@ -1,6 +1,7 @@
-import { motion } from 'motion/react'
+import { motion, useTransform } from 'motion/react'
 import headerLogo from '../assets/header_logo.png'
 
+const MotionG = motion.g
 const MotionRect = motion.rect
 
 const microPixels = [
@@ -35,7 +36,14 @@ export default function HeaderLogoArt({
   className = '',
   ariaLabel = 'PXL Studio logo',
   reduceMotion = false,
+  scrollProgress,
 }) {
+  const rayAnimationEnd = 0.24
+  const rayX = useTransform(scrollProgress, [0, rayAnimationEnd], reduceMotion ? [0, 0] : [0, -230])
+  const rayY = useTransform(scrollProgress, [0, rayAnimationEnd], reduceMotion ? [0, 0] : [0, 228])
+  const rayScale = useTransform(scrollProgress, [0, rayAnimationEnd], reduceMotion ? [1, 1] : [1, 0.9])
+  const rayRotate = useTransform(scrollProgress, [0, rayAnimationEnd], reduceMotion ? [0, 0] : [0, -14])
+
   return (
     <svg
       viewBox="0 0 512 512"
@@ -132,15 +140,27 @@ export default function HeaderLogoArt({
           ))}
         </g>
 
-        <image
-          href={headerLogo}
-          x="-10"
-          y="20"
-          width="500"
-          height="500"
-          preserveAspectRatio="xMidYMid meet"
-          clipPath="url(#logo-core-clip)"
-        />
+        <g clipPath="url(#logo-core-clip)">
+          <MotionG
+            style={{
+              x: rayX,
+              y: rayY,
+              scale: rayScale,
+              rotate: rayRotate,
+              transformBox: 'fill-box',
+              transformOrigin: '50% 50%',
+            }}
+          >
+            <image
+              href={headerLogo}
+              x="-10"
+              y="20"
+              width="500"
+              height="500"
+              preserveAspectRatio="xMidYMid meet"
+            />
+          </MotionG>
+        </g>
 
         <rect x="104" y="250" width="12" height="110" fill="#c68cff" shapeRendering="crispEdges" />
 
